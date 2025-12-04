@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>Job Application Tracker</h1>
+</div>
+
+<div class="dashboard">
+    <div class="card" id="totalCard">Total: 0</div>
+    <div class="card applied">Applied: 0</div>
+    <div class="card interview">Interview: 0</div>
+    <div class="card offer">Offer: 0</div>
+    <div class="card rejected">Rejected: 0</div>
+</div>
+
+<div class="container">
+
+    <div class="top-bar">
+        <input type="text" id="search" placeholder="Search…">
+        <select id="filterStatus">
+            <option value="">All Status</option>
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+        </select>
+    </div>
+
+    <form id="jobForm">
+        <input type="text" id="company" placeholder="Company Name" required>
+        <input type="text" id="role" placeholder="Job Role" required>
+        <input type="date" id="applied_date" required>
+
+        <select id="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+        </select>
+
+        <textarea id="notes" placeholder="Notes (optional)"></textarea>
+
+        <button type="submit">Add Application</button>
+    </form>
+
+    <h2>Your Applications</h2>
+
+    <table id="jobsTable">
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+
+<!-- EDIT POPUP -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3>Edit Job</h3>
+
+        <select id="editStatus">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+        </select>
+
+        <textarea id="editNotes" placeholder="Edit notes"></textarea>
+
+        <button onclick="saveEdit()">Save</button>
+        <button onclick="closeModal()" class="cancel">Cancel</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
